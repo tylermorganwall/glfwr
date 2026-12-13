@@ -1,0 +1,10 @@
+PKG_CPPFLAGS = -I../inst/include @defines@ @cppflags@
+PKG_CFLAGS = $(C_VISIBILITY)
+PKG_LIBS = @libs@
+OBJECTS = glfwr.o extensions.o @objects@
+
+all: $(SHLIB)
+glfwr.o: ../inst/include/glfwr/glfwr_api.h ../inst/include/glfwr/glfwr_entries.h
+$(OBJECTS): @makevars@
+vendor/glfw/src/%.o: vendor/glfw/src/%.c vendor/glfw/src/internal.h
+	$(CC) $(ALL_CPPFLAGS) $(ALL_CFLAGS) -DNDEBUG -c $< -o $@

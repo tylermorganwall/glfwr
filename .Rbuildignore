@@ -1,4 +1,4 @@
-^\.git(ignore)?$
+^\.git(ignore|attributes)?$
 ^\.github$
 ^dev$
 ^src/Makevars(\.win)?$

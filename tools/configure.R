@@ -209,7 +209,7 @@ values <- c(
   objects = paste(objects, collapse = " "),
   makevars = makevars
 )
-make <- readLines("src/Makevars.in")
+make <- readLines(file.path("src", paste0(makevars, ".in")))
 for (key in names(values)) {
   make <- gsub(paste0("@", key, "@"), values[[key]], make, fixed = TRUE)
 }
