@@ -1,0 +1,43 @@
+--- a/src/cocoa_joystick.m
++++ b/src/cocoa_joystick.m
+@@ -121,7 +121,7 @@
+                           IOHIDDeviceRef device)
+ {
+     int jid;
+-    char name[256];
++    char name[256] = "";
+     char guid[33];
+     CFTypeRef property;
+     uint32_t vendor = 0, product = 0, version = 0;
+@@ -172,17 +172,17 @@
+     // Generate a joystick GUID that matches the SDL 2.0.5+ one
+     if (vendor && product)
+     {
+-        sprintf(guid, "03000000%02x%02x0000%02x%02x0000%02x%02x0000",
++        snprintf(guid, sizeof(guid), "03000000%02x%02x0000%02x%02x0000%02x%02x0000",
+                 (uint8_t) vendor, (uint8_t) (vendor >> 8),
+                 (uint8_t) product, (uint8_t) (product >> 8),
+                 (uint8_t) version, (uint8_t) (version >> 8));
+     }
+     else
+     {
+-        sprintf(guid, "05000000%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x00",
+-                name[0], name[1], name[2], name[3],
+-                name[4], name[5], name[6], name[7],
+-                name[8], name[9], name[10]);
++        snprintf(guid, sizeof(guid), "05000000%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x00",
++                (uint8_t) name[0], (uint8_t) name[1], (uint8_t) name[2], (uint8_t) name[3],
++                (uint8_t) name[4], (uint8_t) name[5], (uint8_t) name[6], (uint8_t) name[7],
++                (uint8_t) name[8], (uint8_t) name[9], (uint8_t) name[10]);
+     }
+ 
+     for (CFIndex i = 0;  i < CFArrayGetCount(elements);  i++)
+@@ -476,7 +476,7 @@
+     {
+         char original[33];
+         strncpy(original, guid, sizeof(original) - 1);
+-        sprintf(guid, "03000000%.4s0000%.4s000000000000",
++        snprintf(guid, sizeof(original), "03000000%.4s0000%.4s000000000000",
+                 original, original + 16);
+     }
+ }

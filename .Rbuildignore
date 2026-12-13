@@ -1,0 +1,6 @@
+^\.git(ignore)?$
+^\.github$
+^dev$
+^src/Makevars(\.win)?$
+^src/.*\.(o|so|dll)$
+^inst/include/glfwr/GLFW$

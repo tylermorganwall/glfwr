@@ -1,0 +1,18 @@
+Package: glfwr
+Title: Window and Input Handling with 'GLFW'
+Version: 3.4.0-1
+Authors@R: c(person("Tyler", "Morgan-Wall", email = "tylermw@gmail.com",
+    role = c("aut", "cph", "cre"), comment = c(ORCID = "0000-0002-3131-3814")),
+    person("Marcus", "Geelnard", role = c("ctb", "cph")),
+    person("Camilla", "Löwy", role = c("ctb", "cph")),
+    person("GLFW contributors", role = "ctb"))
+Description: Provides the 'GLFW' library <https://www.glfw.org/> for
+    creating windows and graphics contexts, polling input and handling
+    events. A versioned 'C' interface lets packages share the window system
+    within an R session.
+License: MIT + file LICENSE
+Copyright: file inst/COPYRIGHTS
+Encoding: UTF-8
+SystemRequirements: On Linux and FreeBSD, X11 development headers including
+    Xrandr, Xinerama, Xcursor, XInput and Xshape (optional)
+Config/roxygen2/version: 8.0.0
