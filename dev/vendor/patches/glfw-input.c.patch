@@ -1,0 +1,30 @@
+--- a/src/input.c
++++ b/src/input.c
+@@ -26,7 +26,10 @@
+ //========================================================================
+ 
+ #include "internal.h"
+-#include "mappings.h"
++#if defined(_GLFW_WIN32) || defined(_GLFW_COCOA) || defined(GLFW_BUILD_LINUX_JOYSTICK)
++ #define GLFWR_HAS_DEFAULT_MAPPINGS
++ #include "mappings.h"
++#endif
+ 
+ #include <assert.h>
+ #include <float.h>
+@@ -485,6 +488,7 @@
+ //
+ void _glfwInitGamepadMappings(void)
+ {
++#if defined(GLFWR_HAS_DEFAULT_MAPPINGS)
+     size_t i;
+     const size_t count = sizeof(_glfwDefaultMappings) / sizeof(char*);
+     _glfw.mappings = _glfw_calloc(count, sizeof(_GLFWmapping));
+@@ -494,6 +498,7 @@
+         if (parseMapping(&_glfw.mappings[_glfw.mappingCount], _glfwDefaultMappings[i]))
+             _glfw.mappingCount++;
+     }
++#endif
+ }
+ 
+ // Returns an available joystick object with arrays and name allocated

@@ -76,14 +76,16 @@
       "glfw-cocoa_window.m.patch",
       "glfw-cocoa_joystick.m.patch",
       "glfw-linux_joystick.c.patch",
-      "glfw-win32_joystick.c.patch"
+      "glfw-win32_joystick.c.patch",
+      "glfw-input.c.patch"
     ],
     "patched_files": {
       "src/cocoa_init.m": "eeaf397a819414ed65662af767dc54a1c4092f8b97f9f782c6dcebc1632999a1",
       "src/cocoa_window.m": "e6568c119e9dcd03f6e16af5306d2e769e46df04f2b821a93e524a4ea47db9c5",
       "src/cocoa_joystick.m": "da276a081a1daef42ef6b542a856b0539342724b3e3cf935cc085a78893ab3f1",
       "src/linux_joystick.c": "7d76eb83f52539fe6f868f36c2e7fdc06022c5125922b91af933de77cf13ef9a",
-      "src/win32_joystick.c": "fcd44a19a1a6f5c91fb3f5373fc8b06e3d80413988403b6bb396abec7f5ccf81"
+      "src/win32_joystick.c": "fcd44a19a1a6f5c91fb3f5373fc8b06e3d80413988403b6bb396abec7f5ccf81",
+      "src/input.c": "116226fbb3f5047ae090495481ae4b05cd4d03c583a1ba0fcb2554ce5099ec8f"
     }
   }
 ]
