@@ -22,7 +22,8 @@ jobs:
         config:
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
-          - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
+          - {os: windows-latest, r: 'devel'}
+          - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release', full: true}
           - {os: ubuntu-latest,   r: 'release'}
           - {os: ubuntu-latest,   r: 'oldrel-1'}
 
@@ -40,12 +41,25 @@ jobs:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
 
+      - name: Install manual, HTML and shell check tools
+        if: matrix.config.full
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            devscripts tidy texlive-latex-extra texlive-fonts-recommended \
+            texlive-fonts-extra texlive-plain-generic
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::rcmdcheck
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
+        env:
+          _R_CHECK_CRAN_INCOMING_: ${{ matrix.config.full && 'true' || 'false' }}
+          _R_CHECK_CRAN_INCOMING_REMOTE_: ${{ matrix.config.full && 'true' || 'false' }}
         with:
+          args: ${{ matrix.config.full && 'c("--as-cran")' || 'c("--as-cran", "--no-manual")' }}
+          error-on: '"warning"'
           upload-snapshots: true
           build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'
