@@ -1,6 +1,35 @@
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
 #include <Rinternals.h>
 #include <R_ext/Visibility.h>
 #include <glfwr/glfwr_r.h>
+
+#ifdef _WIN32
+static void check_host_dpi(const glfwr_api_v1* api) {
+    if (!api->glfwPlatformSupported(GLFW_PLATFORM_WIN32)) return;
+
+    /* Older Windows versions do not expose the process context query. */
+    HMODULE user = LoadLibraryW(L"user32.dll");
+    if (!user) Rf_error("Cannot load user32");
+    typedef DPI_AWARENESS_CONTEXT (WINAPI *get_context_fn)(HANDLE);
+    typedef BOOL (WINAPI *equal_fn)(DPI_AWARENESS_CONTEXT, DPI_AWARENESS_CONTEXT);
+    get_context_fn get = (get_context_fn)GetProcAddress(user, "GetDpiAwarenessContextForProcess");
+    equal_fn equal = (equal_fn)GetProcAddress(user, "AreDpiAwarenessContextsEqual");
+    if (get && equal) {
+        DPI_AWARENESS_CONTEXT before = get(GetCurrentProcess());
+        int acquired = api->acquire(GLFW_PLATFORM_WIN32);
+        if (acquired) api->release();
+        DPI_AWARENESS_CONTEXT after = get(GetCurrentProcess());
+        if (!acquired || !before || !after || !equal(before, after)) {
+            FreeLibrary(user);
+            Rf_error("Win32 initialization failed or changed the host DPI context");
+        }
+    }
+    FreeLibrary(user);
+}
+#endif
 
 static SEXP runtime_test(void) {
     glfwr_get_api_v1_fn get = (glfwr_get_api_v1_fn)
@@ -10,6 +39,9 @@ static SEXP runtime_test(void) {
         api->extension("unknown") || !api->glfwPlatformSupported(GLFW_PLATFORM_NULL))
         Rf_error("Unexpected glfwr API or extension lookup");
 
+#ifdef _WIN32
+    check_host_dpi(api);
+#endif
     if (!api->acquire(GLFW_PLATFORM_NULL)) Rf_error("Null initialization failed");
     api->glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
     GLFWwindow* window = api->glfwCreateWindow(80, 40, "null", NULL, NULL);

@@ -1,4 +1,12 @@
-invisible(loadNamespace("glfwr"))
+platform <- glfwr::glfw_build_info()$platform
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args)) {
+  expected <- match.arg(args, c("native", "null"))
+  if ((expected == "null") != (platform == "null")) {
+    stop("Expected ", expected, " build, found ", platform)
+  }
+}
+message("Testing installed glfwr backend: ", platform)
 include <- system.file("include", package = "glfwr", mustWork = TRUE)
 work <- tempfile("glfwr client ")
 dir.create(work)

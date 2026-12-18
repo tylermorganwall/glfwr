@@ -1,6 +1,9 @@
 glfwr interface: Copyright (c) 2026 Tyler Morgan-Wall; MIT.
 GLFW 3.4: Marcus Geelnard, Camilla Löwy and GLFW contributors (zlib).
-See licenses/glfw.txt. The bundled sources include patches for Cocoa host integration and bounded joystick GUID formatting.
+See licenses/glfw.txt. The bundled GLFW sources have been modified to
+preserve the Cocoa host application and Win32 process DPI policy, bound
+joystick GUID formatting and omit the default gamepad mapping table on
+platforms without built-in mappings.
 
 All gamepad mappings not labeled GLFW are copied from the
 SDL_GameControllerDB project under the following license:

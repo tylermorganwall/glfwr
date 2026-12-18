@@ -1,5 +1,6 @@
 # Select the desktop backend without contacting a display or downloading sources.
-choice <- "auto"
+# R runs configure.win without forwarding --configure-args.
+choice <- Sys.getenv("GLFWR_PLATFORM", unset = "auto")
 for (arg in commandArgs(TRUE)) {
   if (!startsWith(arg, "--with-platform=")) {
     stop("Unknown configure option: ", arg)
@@ -7,7 +8,7 @@ for (arg in commandArgs(TRUE)) {
   choice <- sub("^--with-platform=", "", arg)
 }
 if (!choice %in% c("auto", "native", "null")) {
-  stop("--with-platform must be auto, native, or null")
+  stop("GLFWR_PLATFORM or --with-platform must be auto, native, or null")
 }
 windows <- .Platform$OS.type == "windows"
 os <- Sys.info()[["sysname"]]

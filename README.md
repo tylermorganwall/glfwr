@@ -25,6 +25,7 @@ int show_window(void) {
     if (!glfw->acquire(GLFW_ANY_PLATFORM)) return 0;
     glfw->glfwDefaultWindowHints();
     GLFWwindow* window = glfw->glfwCreateWindow(640, 480, "Preview", NULL, NULL);
+    glfw->glfwDefaultWindowHints();
     int created = window != NULL;
     if (created) {
         glfw->glfwPollEvents();
@@ -71,9 +72,30 @@ Rscript --vanilla dev/tools/runtime-test.R
 ```
 
 The default build selects the host desktop backend when its headers are
-available. Use `--configure-args=--with-platform=native` to require the
-desktop backend or `--configure-args=--with-platform=null` for a null-only
-build. Linux and FreeBSD desktop builds require X11 development headers.
+available. Linux and FreeBSD desktop builds require X11 development headers.
+Set `GLFWR_PLATFORM` to `auto` (default), `native` (require the desktop
+backend), or `null` (headless only) before installing from source. For example,
+to build and verify a headless installation on Windows or Unix, run these
+commands from the package directory in a fresh R session.
+
+```r
+Sys.setenv(GLFWR_PLATFORM = "null")
+install.packages(".", repos = NULL, type = "source")
+Sys.unsetenv("GLFWR_PLATFORM")
+stopifnot(glfwr::glfw_build_info()$platform == "null")
+```
+
+On Unix, `--configure-args=--with-platform=native` (or `null` or `auto`)
+overrides the environment variable. Windows uses the environment variable.
+
+## Why glfwr builds a private copy of GLFW
+
+Consumers share one GLFW instance through the registered C interface.
+A matching upstream version alone does not guarantee the required changes
+for embedding GLFW in R. The bundled build preserves the host application's
+Cocoa delegate, menu and working directory, isolates its Objective-C class
+names, and leaves the Windows process DPI policy to the host. It also supports
+explicit null-only builds. Installation compiles the pinned sources offline.
 
 The source archive, selected files and local patches are pinned in
 `dev/vendor/manifest.json`. To update a local copy of the pinned archive,

@@ -12,6 +12,8 @@ Description: Provides the 'GLFW' library <https://www.glfw.org/> for
     within an R session.
 License: MIT + file LICENSE
 Copyright: file inst/COPYRIGHTS
+URL: https://github.com/tylermorganwall/glfwr
+BugReports: https://github.com/tylermorganwall/glfwr/issues
 Encoding: UTF-8
 SystemRequirements: On Linux and FreeBSD, X11 development headers including
     Xrandr, Xinerama, Xcursor, XInput and Xshape (optional)
